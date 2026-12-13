@@ -5,8 +5,11 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import abl.frd.helper.ExchangeHouse;
 import abl.frd.helper.MyUserDetails;
 import java.util.*;
+import java.util.stream.Collectors;
 @Service 
 @SuppressWarnings("unchecked")
 public class MyUserDetailsService implements UserDetailsService{
@@ -24,12 +27,14 @@ public class MyUserDetailsService implements UserDetailsService{
         if (rows.isEmpty() || rows.get(0) == null) {
             throw new UsernameNotFoundException("User not found: " + username);
         }
-
         Map<String, Object> row = rows.get(0);
-        System.out.println(row);
+        return buildUserDetails(username, row);
+    }
+
+    private MyUserDetails buildUserDetails(String username, Map<String, Object> row){
         String loginId = CommonService.convertObjToString(row.get("login_id"));
         String password = CommonService.convertObjToString(row.get("password"));
-        String userId = CommonService.convertObjToString(row.get("user_id"));
+        int userId = CommonService.convertObjToInteger(row.get("user_id"));
         String userEmail = CommonService.convertObjToString(row.get("user_email"));
         String userName = CommonService.convertObjToString(row.get("user_name"));
         String mobileNo = CommonService.convertObjToString(row.get("mobile"));
@@ -47,5 +52,15 @@ public class MyUserDetailsService implements UserDetailsService{
 
         return new MyUserDetails(username, password, enabled, Collections.singletonList(new SimpleGrantedAuthority(authorityName)), loginId, userEmail, allowedIps, 
             userName, mobileNo, endTime, failedAttempt, startTime, activeStatus, userId, roleId, passwordChangeRequired, exchangeCode, row);
+    }
+
+    public List<ExchangeHouse> getExchangeListByUserId(MyUserDetails userDetails){
+        List<String> exchangeCodes = CommonService.parseExchangeCodes(userDetails.getExchangeCode());
+        Set<String> specialExCodes = Collections.unmodifiableSet(new HashSet<>(Arrays.asList(
+            "111111", "222222", "333333", "444444","555555","666666","777777","888888","999999"
+        )));
+        List<String> exCodes = exchangeCodes.stream().filter(code -> code != null && !specialExCodes.contains(code.trim())).distinct().collect(Collectors.toList());
+        //List<String> exCodes =  exchangeCodes.stream().filter(code -> !code.isEmpty() && !specialExCodes.contains(code.trim()).distinct().collect(Collections.toList());
+        return secondaryQueryService.getExchangeHouseWhereIn(exCodes);
     }
 }

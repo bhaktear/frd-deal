@@ -19,6 +19,9 @@ const router = createRouter({
       children: [
         {
           path: 'deal/add', name : 'add-deal', component: () => import('../components/DealAddView.vue')
+        },
+        {
+          path: 'deal/list', name : 'deal-list', component: () => import('../components/DealListView.vue')
         }
       ]
     },

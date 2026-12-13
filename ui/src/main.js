@@ -18,6 +18,9 @@ import 'datatables.net-bs5/css/dataTables.bootstrap5.min.css';
 
 DataTable.use(DataTablesCore);
 
+//vue-datepicker
+import { VueDatePicker } from '@vuepic/vue-datepicker';
+import '@vuepic/vue-datepicker/dist/main.css';
 
 const app = createApp(App)
 

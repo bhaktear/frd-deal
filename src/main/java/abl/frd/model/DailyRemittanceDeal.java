@@ -1,10 +1,11 @@
 package abl.frd.model;
-import java.math.BigDecimal;
 import java.time.*;
 import javax.persistence.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
 
 @Entity
-@Table(name="daily_remittance_deals", uniqueConstraints = { @UniqueConstraint(name = "uk_deal_no", columnNames = "deal_no")},
+@Table(name="daily_remittance_deals", uniqueConstraints = { },
     indexes = { }
 )
 public class DailyRemittanceDeal {
@@ -12,32 +13,32 @@ public class DailyRemittanceDeal {
     @Column(name = "id")
     @GeneratedValue(strategy= GenerationType.IDENTITY)
     private int  id;
-    @Column(name = "deal_no", nullable = false, unique = true, length = 30)
-    private String dealNo;
-    @Column(name = "nostro_ac", nullable = false, unique = true, length = 30)
+    @Column(name = "nostro_ac", length = 30)
     private String nostroAc;
-    @Column(name = "deal_date", nullable = false)
+    @Column(name = "deal_date")
     private LocalDate dealDate;
     @Column(name = "exchange_code", nullable = false, length = 20)
     private String exchangeCode;
     @Column(name = "currency_code", nullable = false, length = 10)
     private String currencyCode;
-    @Column(name="offer_rate", nullable = false, precision = 10, scale = 4)
-    private BigDecimal offerRate;
-    @Column(name="asked_rate", nullable = false, precision = 10, scale = 4)
-    private BigDecimal askedRate;
-    @Column(name="agreed_rate", nullable = false, precision = 10, scale = 4)
-    private BigDecimal agreedRate;
-    @Column(name = "is_agreed", columnDefinition = "TINYINT(1) DEFAULT 0")
-    private int isAgreed = 0;
+    @Column(name="offer_rate")
+    private Double offerRate;
+    @Column(name="asked_rate")
+    private Double askedRate;
+    @Column(name="agreed_rate")
+    private Double agreedRate;
+    @Column(name = "status", columnDefinition = "TINYINT(1) DEFAULT 0")
+    private int status = 0;
     @Column(name = "fc_amount")
     private Double fcAmount;
     @Column(name = "bdt_amount")
     private Double bdtAmount;
     private int userId;
-    @Column(name = "created_on", nullable = false)
+    @CreationTimestamp
+    @Column(name = "created_on", nullable = false, updatable = false, columnDefinition = "DATETIME(6)")
     private LocalDateTime createdOn;
-    @Column(name = "updated_on", nullable = false)
+    @UpdateTimestamp 
+    @Column(name = "updated_on", nullable = false, columnDefinition = "DATETIME(6)")
     private LocalDateTime updatedOn;
 
 
@@ -47,14 +48,6 @@ public class DailyRemittanceDeal {
 
     public void setId(int id) {
         this.id = id;
-    }
-
-    public String getDealNo() {
-        return this.dealNo;
-    }
-
-    public void setDealNo(String dealNo) {
-        this.dealNo = dealNo;
     }
 
     public LocalDate getDealDate() {
@@ -81,36 +74,45 @@ public class DailyRemittanceDeal {
         this.currencyCode = currencyCode;
     }
 
-    public BigDecimal getOfferRate() {
+
+    public String getNostroAc() {
+        return this.nostroAc;
+    }
+
+    public void setNostroAc(String nostroAc) {
+        this.nostroAc = nostroAc;
+    }
+
+    public Double getOfferRate() {
         return this.offerRate;
     }
 
-    public void setOfferRate(BigDecimal offerRate) {
+    public void setOfferRate(Double offerRate) {
         this.offerRate = offerRate;
     }
 
-    public BigDecimal getAskedRate() {
+    public Double getAskedRate() {
         return this.askedRate;
     }
 
-    public void setAskedRate(BigDecimal askedRate) {
+    public void setAskedRate(Double askedRate) {
         this.askedRate = askedRate;
     }
 
-    public BigDecimal getAgreedRate() {
+    public Double getAgreedRate() {
         return this.agreedRate;
     }
 
-    public void setAgreedRate(BigDecimal agreedRate) {
+    public void setAgreedRate(Double agreedRate) {
         this.agreedRate = agreedRate;
     }
 
-    public int getIsAgreed() {
-        return this.isAgreed;
+    public int getStatus() {
+        return this.status;
     }
 
-    public void setIsAgreed(int isAgreed) {
-        this.isAgreed = isAgreed;
+    public void setStatus(int status) {
+        this.status = status;
     }
 
     public Double getFcAmount() {

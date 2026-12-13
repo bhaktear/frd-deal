@@ -1,6 +1,8 @@
 package abl.frd.repository;
 import java.sql.*;
 import java.util.*;
+import java.util.stream.Collectors;
+
 import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Repository;
@@ -10,6 +12,7 @@ import abl.frd.service.CommonService;
 public class SecondaryQueryRepository {
     private final DataSource dataSource;
     private String userTbl = "user";
+    private String exchangeTbl = "ex_house_list";
     public SecondaryQueryRepository(@Qualifier("secondaryDataSource") DataSource dataSource) {
         this.dataSource = dataSource;
     }
@@ -61,6 +64,29 @@ public class SecondaryQueryRepository {
         params.add(userId);
         return getData(queryStr,params);
     }
+    
+    public Map<String, Object> getExchangeHouse(String exchangeCode){
+        List<Object> params = new ArrayList<>();
+        String queryStr = "SELECT * FROM " + exchangeTbl + " WHERE active_status = 1";
+        if(exchangeCode != null && !exchangeCode.isEmpty()){
+            queryStr += " AND exchange_code=?";
+            params.add(exchangeCode);
+        }
+        
+        return getData(queryStr,params);
+    }
 
+    public Map<String, Object> getExchangeHouseWhereIn(List<String> exchangeCodes){
+        List<Object> params = new ArrayList<>();
+        StringBuilder queryStr = new StringBuilder("SELECT * FROM ex_house_list WHERE active_status = 1");
+        if(!exchangeCodes.isEmpty()){
+            List<String> exCodes = exchangeCodes.stream().map(String::trim).distinct().collect(Collectors.toList());
+            String placeholders = String.join(", ", Collections.nCopies(exCodes.size(), "?"));
+            queryStr.append(" AND exchange_code IN (").append(placeholders).append(")");
+            params.addAll(exCodes);
+        }
+        return getData(queryStr.toString(),params);
+    }
+    
 
 }

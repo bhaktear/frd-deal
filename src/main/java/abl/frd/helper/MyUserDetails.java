@@ -13,7 +13,7 @@ public class MyUserDetails extends User{
     private final Integer failedAttempt;
     private final String startTime;
     private final Boolean activeStatus;
-    private final String userId;
+    private final int userId;
     private final String roleId;
     private final Boolean passwordChangeRequired;
     private final String exchangeCode;
@@ -33,7 +33,7 @@ public class MyUserDetails extends User{
             Integer failedAttempt,
             String startTime,
             Boolean activeStatus,
-            String userId,
+            int userId,
             String roleId,
             Boolean passwordChangeRequired,
             String exchangeCode,
@@ -107,11 +107,9 @@ public class MyUserDetails extends User{
         return this.activeStatus;
     }
 
-
-    public String getUserId() {
+    public int getUserId() {
         return this.userId;
     }
-
 
     public String getRoleId() {
         return this.roleId;
